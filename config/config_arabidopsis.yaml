@@ -43,11 +43,11 @@ integration:
   mut_target_results: "benchmark/arabidopsis/results/integration/psRNATargetJob_MUT.txt"
   gene2go_tsv: "benchmark/arabidopsis/reference/gene2go.tsv"
 
-  # InterProScan configuration
+  # InterProScan configuration (executable must be available in PATH)
   proteome_fasta: "benchmark/arabidopsis/reference/Arabidopsis_thaliana.TAIR10.pep.all.fa"
   interproscan_tsv: "benchmark/arabidopsis/results/functional_annotation/InterProScan.tsv"
   interproscan_precomputed: "benchmark/arabidopsis/results/functional_annotation/Arabidopsis_InterProScan.tsv"
-  interproscan_executable: "/home/user/software/interproscan/interproscan-5.76-107.0/interproscan.sh"
+  interproscan_executable: "interproscan.sh"
   interproscan_cpus: 8
   run_interproscan: false
 mirna_merge:
