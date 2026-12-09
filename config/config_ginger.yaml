@@ -1,23 +1,14 @@
 # ============================================================================
-# ReWIRE — unified configuration
-#
-# Module I   (SNP calling)      -> flat keys, read directly by
-#                                   Pipeline1_SNP_calling/rules/*.smk
-# Module I   (post-processing)  -> nested "snp:"/"snpeff:" keys, read by
-#                                   workflow/rules/snp_postprocessing.smk
-# Module II  (miRNA discovery)  -> flat keys, read directly by
-#                                   Pipeline2_miRNA_discovery/rules/*.smk
-# Module III (integration)      -> nested "integration:" keys, read by
-#                                   workflow/rules/integration.smk
-#
-# YAML anchors (&name / *name) are used so the sample lists / reference
-# paths shared between the flat keys and the nested "snp:" section stay in
-# sync automatically — edit the anchored value once, both consumers see it.
+# ReWIRE — Ginger configuration
+# Update paths and inputs to match the files available for your analysis.
 # ============================================================================
 
-# ---------------- Module I: SNP calling (flat keys) -----------------------
+# ---------------- Project information -----------------------
+species: "Zingiber_officinale"
+
+# ---------------- Module I: SNP calling ----------------------
 reference: &reference "data/reference/genome.fna"
-data_dir: &data_dir "data"
+data_dir: "data"
 
 se_samples: &se_samples
   - SRR36323020
@@ -31,24 +22,24 @@ pe_samples: &pe_samples
 
 samples_file: "metadata/samples.csv"
 
-# ---------------- Module I post-processing (nested) ------------------------
+# ---------------- SNP post-processing -----------------------
 snp:
   output_dir: "results/snp"
   se_samples: *se_samples
   pe_samples: *pe_samples
   reference: *reference
   annotation_gff: "data/reference/genome.gff"
-  proteome_fasta: "data/reference/proteome.faa"
+  proteome_fasta: &proteome "data/reference/proteome.faa"
   gene_protein_map: "results/integration/gene_protein_map.txt"
 
 snpeff:
-  genome_name: "ginger"                 # name registered in your snpEff.config
-  config_path: "~/snpeff/snpEff.config"
+  genome_name: "ginger"
+  config_path: "${HOME}/snpeff/snpEff.config"
 
-# ---------------- Module II: miRNA discovery (flat keys) -------------------
-project_dir: &project_dir "results/mirna"
+# ---------------- Module II: miRNA discovery ----------------
+project_dir: "results/mirna"
 
-samples: &mirna_samples
+samples:
   - SRR12080165
   - SRR12080166
   - SRR12080167
@@ -63,34 +54,59 @@ samples: &mirna_samples
   - SRR12080176
 
 adapter: "AGATCGGAAGAGC"
+min_read_length: 18
 
-# Full multi-chromosome genome before cleaning/subsetting
-raw_genome_fasta: "data/reference/genome.fna"
-# Chromosome kept by rules/clean_genome.smk (edit/remove that rule's awk
-# filter for a full-genome run instead of a single-chromosome test run)
+raw_genome_fasta: *reference
 target_chr_id: "NC_055986.1"
-# Cleaned, single-header-per-record genome produced by clean_genome; used by
-# miRDeep2 and the read-collapsing/mapping steps
 genome_fasta: "data/reference/GCF_full_clean.fa"
 
 rfam_fasta: "data/reference/rfam.fa"
 mirbase: "data/reference/mirbase.fa"
 
-# ---------------- Module III: integration (nested) --------------------------
+mirna_merge:
+  output_dir: "results/mirna/mirdp2"
+  merged_csv: "results/mirna/mirdp2/all_samples_merged.csv"
+  non_redundant_csv: "results/mirna/mirdp2/non_redundant_miRNAs.csv"
+  summary_csv: "results/mirna/mirdp2/miRNA_summary_per_sample.csv"
+
+trimming:
+  adapter: "AGATCGGAAGAGC"
+  min_read_length: 18
+  max_read_length: 35
+  quality_cutoff: 20
+  threads: 8
+
+mirna_reference:
+  genome_fasta: "data/reference/GCF_full_clean.fa"
+  bowtie_index: "results/mirna/genome_index/genome"
+
+mirdp2:
+  executable: "miRDP2-v1.1.4_pipeline.bash"
+  R: 10
+  M: 0
+  L: 15
+  N: 300
+  threads: 4
+
+# ---------------- Module III/IV: integration -----------------
 integration:
   output_dir: "results/integration"
   transcriptome_fasta: "data/reference/transcriptome.fasta"
 
-  # Candidate SNP-in-precursor locus for the WT vs MUT rewiring case study.
-  # Picking the candidate is a manual step: after
-  # results/integration/miRNA_precursor_SNPs.txt exists, inspect it and fill
-  # these in for the precursor you want to study.
-  candidate_locus:
-    precursor_id: "NC_056004.1_21206"
-    strand: "-"
-    changes:                        # relative_position_in_precursor: alt_base
-      38: "T"
-      31: "A"
-      27: "T"
-      22: "T"
-    mature_sequence: "GGCCGGCCATCGTCGTGA"
+  # Manual psRNATarget results: provide these files before running
+  # the downstream target-rewiring and functional-analysis rules.
+  wt_target_results: "results/integration/WT_targets.txt"
+  mut_target_results: "results/integration/MUT_targets.txt"
+
+  # Functional annotation inputs
+  gene2go_tsv: "data/reference/gene2go.tsv"
+  proteome_fasta: *proteome
+  interproscan_tsv: "results/functional_annotation/InterProScan.tsv"
+  interproscan_precomputed: "data/reference/InterProScan.tsv"
+  interproscan_executable: "interproscan.sh"
+  interproscan_cpus: 8
+  run_interproscan: false
+
+# ---------------- Optional miRNA settings -------------------
+mirna:
+  min_read_length: 18
