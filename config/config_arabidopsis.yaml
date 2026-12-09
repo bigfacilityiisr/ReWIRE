@@ -1,0 +1,75 @@
+reference: "benchmark/arabidopsis/reference/Arabidopsis_TAIR10.fa"
+data_dir: "benchmark/arabidopsis/work/snp"
+
+se_samples: []
+pe_samples:
+  - SRR1945948
+
+samples_file: "benchmark/arabidopsis/metadata/samples.csv"
+
+snp:
+  output_dir: "benchmark/arabidopsis/results/snp"
+  se_samples: []
+  pe_samples:
+    - SRR1945948
+  reference: "benchmark/arabidopsis/reference/Arabidopsis_TAIR10.fa"
+  annotation_gff: "benchmark/arabidopsis/reference/Arabidopsis_thaliana.TAIR10.62.gff3"
+  proteome_fasta: "benchmark/arabidopsis/reference/Arabidopsis_thaliana.TAIR10.pep.all.fa"
+  gene_protein_map: "benchmark/arabidopsis/results/integration/gene_protein_map.txt"
+
+snpeff:
+  genome_name: "Arabidopsis_thaliana"
+  config_path: "${HOME}/snpeff/snpEff.config"
+
+project_dir: "benchmark/arabidopsis/results/mirna"
+
+samples:
+  - SRR10071148
+  - SRR10071149
+  - SRR10071150
+
+adapter: "AGATCGGAAGAGC"
+min_read_length: 18
+raw_genome_fasta: "benchmark/arabidopsis/reference/Arabidopsis_TAIR10.fa"
+target_chr_id: "1"
+genome_fasta: "benchmark/arabidopsis/results/mirna/Arabidopsis_TAIR10_clean.fa"
+rfam_fasta: "data/reference/rfam.fa"
+mirbase: "data/reference/mirbase.fa"
+
+integration:
+  output_dir: "benchmark/arabidopsis/results/integration"
+  transcriptome_fasta: "benchmark/arabidopsis/reference/Arabidopsis_thaliana.TAIR10.cdna.all.fa"
+  wt_target_results: "benchmark/arabidopsis/results/integration/psRNATargetJob_WT.txt"
+  mut_target_results: "benchmark/arabidopsis/results/integration/psRNATargetJob_MUT.txt"
+  gene2go_tsv: "benchmark/arabidopsis/reference/gene2go.tsv"
+
+  # InterProScan configuration
+  proteome_fasta: "benchmark/arabidopsis/reference/Arabidopsis_thaliana.TAIR10.pep.all.fa"
+  interproscan_tsv: "benchmark/arabidopsis/results/functional_annotation/InterProScan.tsv"
+  interproscan_precomputed: "benchmark/arabidopsis/results/functional_annotation/Arabidopsis_InterProScan.tsv"
+  interproscan_executable: "/home/user/software/interproscan/interproscan-5.76-107.0/interproscan.sh"
+  interproscan_cpus: 8
+  run_interproscan: false
+mirna_merge:
+  output_dir: "benchmark/arabidopsis/results/mirna/mirdp2"
+  merged_csv: "benchmark/arabidopsis/results/mirna/mirdp2/all_samples_merged.csv"
+  non_redundant_csv: "benchmark/arabidopsis/results/mirna/mirdp2/non_redundant_miRNAs.csv"
+  summary_csv: "benchmark/arabidopsis/results/mirna/mirdp2/miRNA_summary_per_sample.csv"
+trimming:
+  adapter: "AGATCGGAAGAGC"
+  min_read_length: 18
+  max_read_length: 35
+  quality_cutoff: 20
+  threads: 8
+
+mirna_reference:
+  genome_fasta: "benchmark/arabidopsis/results/mirna/Arabidopsis_TAIR10_clean.fa"
+  bowtie_index: "benchmark/arabidopsis/results/mirna/genome_index/genome"
+
+mirdp2:
+  executable: "miRDP2-v1.1.4_pipeline.bash"
+  R: 10
+  M: 0
+  L: 15
+  N: 300
+  threads: 4

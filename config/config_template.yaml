@@ -1,0 +1,94 @@
+# ============================================================
+# ReWIRE — Species-independent configuration template
+# Copy this file and customise it for each species.
+# Do not use this template directly for pipeline execution.
+# ============================================================
+
+# ---------------- Project information -----------------------
+species: "SPECIES_NAME"
+
+# ---------------- Module I: SNP calling ----------------------
+reference: &reference "data/SPECIES/reference/genome.fa"
+data_dir: "data/SPECIES"
+
+se_samples: &se_samples []
+pe_samples: &pe_samples []
+
+samples_file: "metadata/samples.csv"
+
+# ---------------- SNP post-processing -----------------------
+snp:
+  output_dir: "results/SPECIES/snp"
+  se_samples: *se_samples
+  pe_samples: *pe_samples
+  reference: *reference
+  annotation_gff: "data/SPECIES/reference/annotation.gff3"
+  proteome_fasta: &proteome "data/SPECIES/reference/proteome.faa"
+  gene_protein_map: "results/SPECIES/integration/gene_protein_map.txt"
+
+snpeff:
+  genome_name: "SPECIES_SNPEFF_NAME"
+  config_path: "${HOME}/snpeff/snpEff.config"
+
+# ---------------- Module II: miRNA discovery ----------------
+project_dir: "results/SPECIES/mirna"
+
+samples: []
+
+adapter: "AGATCGGAAGAGC"
+min_read_length: 18
+
+raw_genome_fasta: *reference
+target_chr_id: "CHROMOSOME_ID"
+genome_fasta: "results/SPECIES/mirna/genome_clean.fa"
+
+rfam_fasta: "data/reference/rfam.fa"
+mirbase: "data/reference/mirbase.fa"
+
+mirna_merge:
+  output_dir: "results/SPECIES/mirna/mirdp2"
+  merged_csv: "results/SPECIES/mirna/mirdp2/all_samples_merged.csv"
+  non_redundant_csv: "results/SPECIES/mirna/mirdp2/non_redundant_miRNAs.csv"
+  summary_csv: "results/SPECIES/mirna/mirdp2/miRNA_summary_per_sample.csv"
+
+trimming:
+  adapter: "AGATCGGAAGAGC"
+  min_read_length: 18
+  max_read_length: 35
+  quality_cutoff: 20
+  threads: 8
+
+mirna_reference:
+  genome_fasta: "results/SPECIES/mirna/genome_clean.fa"
+  bowtie_index: "results/SPECIES/mirna/genome_index/genome"
+
+mirdp2:
+  executable: "miRDP2-v1.1.4_pipeline.bash"
+  R: 10
+  M: 0
+  L: 15
+  N: 300
+  threads: 4
+
+# ---------------- Module III: integration -------------------
+integration:
+  output_dir: "results/SPECIES/integration"
+  transcriptome_fasta: "data/SPECIES/reference/transcriptome.fasta"
+
+  # Manual psRNATarget results
+  wt_target_results: "results/SPECIES/integration/WT_targets.txt"
+  mut_target_results: "results/SPECIES/integration/MUT_targets.txt"
+
+  # Functional annotation
+  gene2go_tsv: "data/SPECIES/reference/gene2go.tsv"
+  proteome_fasta: *proteome
+  interproscan_tsv: "results/SPECIES/functional_annotation/InterProScan.tsv"
+  interproscan_precomputed: "data/SPECIES/reference/InterProScan.tsv"
+  interproscan_executable: "/PATH/TO/interproscan.sh"
+  interproscan_cpus: 8
+  run_interproscan: false
+
+# ---------------- Optional miRNA settings -------------------
+mirna:
+  min_read_length: 18
+
