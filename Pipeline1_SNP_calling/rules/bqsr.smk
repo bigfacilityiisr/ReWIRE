@@ -1,0 +1,29 @@
+rule bqsr1:
+    input:
+        bam=DATA + "/aligned/{sample}.dedup.bam",
+        bai=DATA + "/aligned/{sample}.dedup.bam.bai",
+        ref=REF,
+        fai=REF + ".fai",
+        dictionary=os.path.splitext(REF)[0] + ".dict",
+        known=f"{config['snp']['output_dir']}/variants/known_variants.vcf"
+    output:
+        bam=DATA + "/aligned/{sample}.bqsr1.bam",
+        bai=DATA + "/aligned/{sample}.bqsr1.bam.bai",
+        table=DATA + "/aligned/{sample}.recal1.table"
+    conda:
+        "../envs/gatk.yaml"
+    shell:
+        """
+        set -euo pipefail
+        gatk BaseRecalibrator \
+        -R {input.ref} \
+        -I {input.bam} \
+        --known-sites {input.known} \
+        -O {output.table}
+        gatk ApplyBQSR \
+        -R {input.ref} \
+        -I {input.bam} \
+        --bqsr-recal-file {output.table} \
+        -O {output.bam}
+        samtools index {output.bam} {output.bai}
+        """
