@@ -14,3 +14,5 @@ pe_samples:
   - ERR4180116
 
 samples_file: "metadata/samples.csv"
+snp:
+  output_dir: "data/variants_r3"
