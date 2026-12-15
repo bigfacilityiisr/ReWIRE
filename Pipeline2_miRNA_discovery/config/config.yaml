@@ -1,4 +1,4 @@
-project_dir: "/media/user/DATADRIVE1/miRNA_Project"
+project_dir: "results/mirna"
 
 samples:
     - SRR12080165 
@@ -16,10 +16,25 @@ samples:
 
  
 adapter: "AACTGTAGGCACCAT"
-rfam_fasta: "/home/user/miRNA_Project/reference/rfam.fa"
-genome_fasta: "/home/user/miRNA_Project/data/genome/GCF_full_clean.fa"
-repeats: "/home/user/miRNA_Project/reference/repeats"
-mirbase: "reference/mirbase.fa"
-mature_fasta: "reference/mature.fa"
-hairpin_fasta: "reference/hairpin.fa"
+rfam_fasta: "data/reference/rfam.fa"
+min_read_length: 18
+# Full multi-chromosome reference genome, before cleaning/subsetting.
+raw_genome_fasta: "data/reference/genome_raw.fna"
+# Chromosome ID to keep when building the working genome + bowtie index
+# (rules/clean_genome.smk). Edit or remove the awk filter in that rule for
+# a full-genome run instead of a single-chromosome test run.
+target_chr_id: "NC_055986.1"
+genome_fasta: "data/reference/GCF_full_clean.fa"
+mirbase: "data/reference/mirbase.fa"
+mirna_reference:
+  genome_fasta: "data/reference/GCF_full_clean.fa"
+  bowtie_index: "results/mirna/genome_index/genome"
+
+mirdp2:
+  executable: "/path/to/miRDP2-v1.1.4_pipeline.bash"
+  R: 10
+  M: 0
+  L: 15
+  N: 300
+  threads: 4
  
