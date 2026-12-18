@@ -1,0 +1,67 @@
+Gene_ID	Rewiring_Status	Description	GO_IDs	Seqid	Start	End	Strand
+AT1G01940	Gained_in_MUT	Cyclophilin-like peptidyl-prolyl cis-trans isomerase family protein [Source:NCBI gene (formerly Entrezgene)%3BAcc:839309]	GO:0000413;GO:0003755;GO:0006457;GO:0071013	1	322886	324917	+
+AT1G03060	Lost_in_MUT	BEACH-DOMAIN HOMOLOG A1 [Source:NCBI gene (formerly Entrezgene)%3BAcc:839323]	GO:0005515	1	712440	727553	-
+AT1G04840	Gained_in_MUT	Tetratricopeptide repeat (TPR)-like superfamily protein [Source:NCBI gene (formerly Entrezgene)%3BAcc:839402]	GO:0003723;GO:0005515;GO:0008270;GO:0009451	1	1362227	1365027	-
+AT1G05570	Lost_in_MUT	callose synthase 1 [Source:NCBI gene (formerly Entrezgene)%3BAcc:837059]	GO:0000148;GO:0003843;GO:0005886;GO:0006075;GO:0016020;GO:0046527	1	1647575	1659611	-
+AT1G08630	Gained_in_MUT	threonine aldolase 1 [Source:NCBI gene (formerly Entrezgene)%3BAcc:837385]	GO:0005829;GO:0006520;GO:0006545;GO:0006567;GO:0008732;GO:0016829	1	2743761	2747967	-
+AT1G09530	Lost_in_MUT	phytochrome interacting factor 3 [Source:NCBI gene (formerly Entrezgene)%3BAcc:837479]	GO:0003700;GO:0006355;GO:0046983	1	3075768	3079654	+
+AT1G10960	Lost_in_MUT	ferredoxin 1 [Source:NCBI gene (formerly Entrezgene)%3BAcc:837639]	GO:0009055;GO:0009570;GO:0022900;GO:0051536;GO:0051537	1	3664187	3665040	+
+AT1G17280	Gained_in_MUT	ubiquitin-conjugating enzyme 34 [Source:NCBI gene (formerly Entrezgene)%3BAcc:838300]		1	5916832	5920393	-
+AT1G29310	Gained_in_MUT	SecY protein transport family protein [Source:NCBI gene (formerly Entrezgene)%3BAcc:839805]	GO:0015031;GO:0016020	1	10252241	10254792	+
+AT1G29900	Gained_in_MUT	carbamoyl phosphate synthetase B [Source:NCBI gene (formerly Entrezgene)%3BAcc:839868]	GO:0004088;GO:0005524;GO:0005737;GO:0006541;GO:0006807;GO:0046872	1	10467956	10472211	+
+AT1G32790	Gained_in_MUT	CTC-interacting domain 11 [Source:NCBI gene (formerly Entrezgene)%3BAcc:840173]	GO:0003676;GO:0003723	1	11874508	11877549	-
+AT1G32940	Gained_in_MUT	Subtilase family protein [Source:NCBI gene (formerly Entrezgene)%3BAcc:840188]	GO:0004252;GO:0006508;GO:0008236	1	11937183	11941116	+
+AT1G34580	Gained_in_MUT	Major facilitator superfamily protein [Source:NCBI gene (formerly Entrezgene)%3BAcc:840362]	GO:0015144;GO:0015145;GO:0015749;GO:0016020;GO:0022857;GO:0055085	1	12660497	12663870	+
+AT1G45233	Gained_in_MUT	THO complex%2C subunit 5 [Source:NCBI gene (formerly Entrezgene)%3BAcc:841093]	GO:0000445;GO:0003729;GO:0006406	1	17152896	17154843	+
+AT1G48500	Lost_in_MUT	jasmonate-zim-domain protein 4 [Source:NCBI gene (formerly Entrezgene)%3BAcc:841271]	GO:0005634;GO:0009611;GO:0031347;GO:2000022	1	17931390	17934662	+
+AT1G68560	Lost_in_MUT	alpha-xylosidase 1 [Source:NCBI gene (formerly Entrezgene)%3BAcc:843185]	GO:0003824;GO:0004553;GO:0005975;GO:0030246	1	25734060	25738134	-
+AT1G76430	Gained_in_MUT	phosphate transporter 1%3B9 [Source:NCBI gene (formerly Entrezgene)%3BAcc:843976]	GO:0016020;GO:0022857;GO:0055085	1	28678935	28682062	-
+AT1G80070	Gained_in_MUT	Pre-mRNA-processing-splicing factor [Source:NCBI gene (formerly Entrezgene)%3BAcc:844347]	GO:0000244;GO:0000398;GO:0003723;GO:0005515;GO:0005681;GO:0005682;GO:0008233;GO:0008237;GO:0017070;GO:0030619;GO:0030620;GO:0030623;GO:0071013;GO:0097157	1	30117847	30127811	+
+AT2G03590	Lost_in_MUT	ureide permease 1 [Source:NCBI gene (formerly Entrezgene)%3BAcc:814888]	GO:0005274;GO:0015505;GO:0016020;GO:0022857;GO:0071705	2	1094702	1096976	+
+AT2G03600	Lost_in_MUT	ureide permease 3 [Source:NCBI gene (formerly Entrezgene)%3BAcc:814889]	GO:0005274;GO:0015505;GO:0016020;GO:0022857;GO:0071705	2	1096984	1098826	+
+AT2G13610	Lost_in_MUT	ABC-2 type transporter family protein [Source:NCBI gene (formerly Entrezgene)%3BAcc:815846]	GO:0005524;GO:0016020;GO:0016887;GO:0042626;GO:0055085;GO:0140359	2	5673688	5675995	-
+AT2G16800	Gained_in_MUT	high-affinity nickel-transport family protein [Source:NCBI gene (formerly Entrezgene)%3BAcc:816181]		2	7285698	7287393	+
+AT2G17340	Lost_in_MUT	pantothenate kinase [Source:NCBI gene (formerly Entrezgene)%3BAcc:816241]	GO:0004594;GO:0005524;GO:0005634;GO:0005829;GO:0015937	2	7541313	7544383	-
+AT2G17550	Gained_in_MUT	RB1-inducible coiled-coil protein [Source:NCBI gene (formerly Entrezgene)%3BAcc:816262]		2	7634126	7637832	-
+AT2G17930	Lost_in_MUT	Phosphatidylinositol 3- and 4-kinase family protein with FAT domain-containing protein [Source:NCBI gene (formerly Entrezgene)%3BAcc:816303]	GO:0000124;GO:0005515;GO:0005634;GO:0006281;GO:0006355;GO:0035267	2	7784288	7802604	-
+AT2G21190	Gained_in_MUT	ER lumen protein retaining receptor family protein [Source:NCBI gene (formerly Entrezgene)%3BAcc:816655]	GO:0006621;GO:0016020;GO:0046923	2	9080760	9083009	+
+AT2G22560	Lost_in_MUT	Kinase interacting (KIP1-like) family protein [Source:NCBI gene (formerly Entrezgene)%3BAcc:816788]	GO:0003779	2	9585549	9589366	+
+AT2G24945	Lost_in_MUT	uncharacterized protein [Source:NCBI gene (formerly Entrezgene)%3BAcc:817033]		2	10610833	10612232	+
+AT2G27600	Lost_in_MUT	AAA-type ATPase family protein [Source:NCBI gene (formerly Entrezgene)%3BAcc:817306]	GO:0005524;GO:0007033;GO:0016197;GO:0016887	2	11780896	11783992	+
+AT2G32250	Gained_in_MUT	FAR1-related sequence 2 [Source:NCBI gene (formerly Entrezgene)%3BAcc:817785]	GO:0006355;GO:0008270	2	13693094	13697206	+
+AT2G34250	Gained_in_MUT	SecY protein transport family protein [Source:NCBI gene (formerly Entrezgene)%3BAcc:817986]	GO:0015031;GO:0016020	2	14462023	14464879	+
+AT2G36230	Gained_in_MUT	Aldolase-type TIM barrel family protein [Source:NCBI gene (formerly Entrezgene)%3BAcc:818195]	GO:0000105;GO:0000162;GO:0003949;GO:0005737	2	15193694	15195558	-
+AT2G39210	Lost_in_MUT	Major facilitator superfamily protein [Source:NCBI gene (formerly Entrezgene)%3BAcc:818506]	GO:0016020	2	16366102	16368570	-
+AT2G40250	Gained_in_MUT	SGNH hydrolase-type esterase superfamily protein [Source:NCBI gene (formerly Entrezgene)%3BAcc:818617]	GO:0016788	2	16813297	16815331	+
+AT2G42350	Gained_in_MUT	RING/U-box superfamily protein [Source:NCBI gene (formerly Entrezgene)%3BAcc:818836]		2	17639001	17640300	+
+AT2G43490	Lost_in_MUT	Ypt/Rab-GAP domain of gyp1p superfamily protein [Source:NCBI gene (formerly Entrezgene)%3BAcc:818950]	GO:0005096;GO:0090630	2	18054392	18058924	-
+AT2G45540	Lost_in_MUT	WD-40 repeat family protein / beige-like protein [Source:NCBI gene (formerly Entrezgene)%3BAcc:819162]	GO:0005515	2	18757489	18772906	-
+AT3G02260	Gained_in_MUT	auxin transport protein (BIG) [Source:NCBI gene (formerly Entrezgene)%3BAcc:820398]	GO:0005515;GO:0005829;GO:0008270;GO:0009506;GO:0009926	3	430877	448680	-
+AT3G07970	Lost_in_MUT	Pectin lyase-like superfamily protein [Source:NCBI gene (formerly Entrezgene)%3BAcc:819988]	GO:0004650;GO:0005975	3	2540913	2543613	+
+AT3G11130	Lost_in_MUT	Clathrin%2C heavy chain [Source:NCBI gene (formerly Entrezgene)%3BAcc:820284]	GO:0005198;GO:0005515;GO:0005794;GO:0005886;GO:0006886;GO:0006898;GO:0009506;GO:0009507;GO:0016192;GO:0030130;GO:0030132;GO:0032051;GO:0071439	3	3482149	3492065	-
+AT3G19620	Gained_in_MUT	Glycosyl hydrolase family protein [Source:NCBI gene (formerly Entrezgene)%3BAcc:821499]	GO:0004553;GO:0005975;GO:0009044;GO:0031222;GO:0045493;GO:0046556	3	6815503	6818329	-
+AT3G19740	Lost_in_MUT	P-loop containing nucleoside triphosphate hydrolases superfamily protein [Source:NCBI gene (formerly Entrezgene)%3BAcc:821511]	GO:0005524;GO:0005741;GO:0016887	3	6855688	6863547	-
+AT3G20150	Gained_in_MUT	Kinesin motor family protein [Source:NCBI gene (formerly Entrezgene)%3BAcc:821558]	GO:0003777;GO:0005524;GO:0007018;GO:0008017	3	7031171	7037010	+
+AT3G20910	Lost_in_MUT	nuclear factor Y%2C subunit A9 [Source:NCBI gene (formerly Entrezgene)%3BAcc:821640]	GO:0003677;GO:0003700;GO:0006355;GO:0016602	3	7326355	7328581	+
+AT3G24010	Gained_in_MUT	RING/FYVE/PHD zinc finger superfamily protein [Source:NCBI gene (formerly Entrezgene)%3BAcc:821986]		3	8675905	8678286	-
+AT3G53760	Gained_in_MUT	GAMMA-TUBULIN COMPLEX PROTEIN 4 [Source:NCBI gene (formerly Entrezgene)%3BAcc:824543]	GO:0000226;GO:0000278;GO:0000922;GO:0000930;GO:0005815;GO:0007020;GO:0031122;GO:0043015;GO:0051011;GO:0051225;GO:0051321	3	19917788	19922512	-
+AT3G60380	Gained_in_MUT	cotton fiber protein [Source:NCBI gene (formerly Entrezgene)%3BAcc:825209]		3	22316771	22319628	-
+AT3G60920	Lost_in_MUT	beige/BEACH domain protein [Source:NCBI gene (formerly Entrezgene)%3BAcc:825263]		3	22503328	22513244	-
+AT3G62270	Lost_in_MUT	HCO3- transporter family [Source:NCBI gene (formerly Entrezgene)%3BAcc:825400]	GO:0005452;GO:0005886;GO:0006820;GO:0016020;GO:0022857;GO:0046715;GO:0050801;GO:0055085	3	23042212	23046153	-
+AT4G12460	Gained_in_MUT	OSBP(oxysterol binding protein)-related protein 2B [Source:NCBI gene (formerly Entrezgene)%3BAcc:826858]	GO:0005829;GO:0008289;GO:0015248;GO:0016020;GO:0032934	4	7391208	7396511	+
+AT4G13550	Lost_in_MUT	putative triglyceride lipase [Source:NCBI gene (formerly Entrezgene)%3BAcc:826988]	GO:0006629	4	7870995	7877059	-
+AT4G16143	Gained_in_MUT	importin alpha isoform 2 [Source:NCBI gene (formerly Entrezgene)%3BAcc:827302]	GO:0005515;GO:0005737;GO:0006606;GO:0061608	4	9133750	9137415	-
+AT4G32590	Lost_in_MUT	2Fe-2S ferredoxin-like superfamily protein [Source:NCBI gene (formerly Entrezgene)%3BAcc:829394]	GO:0005739;GO:0009055;GO:0022900;GO:0051536;GO:0051537;GO:0140647	4	15721289	15722946	+
+AT4G35360	Lost_in_MUT	pantothenate kinase [Source:NCBI gene (formerly Entrezgene)%3BAcc:829689]	GO:0004594;GO:0005524;GO:0005634;GO:0005829;GO:0015937	4	16812076	16814926	-
+AT4G37760	Lost_in_MUT	squalene epoxidase 3 [Source:NCBI gene (formerly Entrezgene)%3BAcc:829932]	GO:0004506;GO:0005783;GO:0016020;GO:0016126;GO:0050660	4	17743738	17746697	+
+AT5G04290	Lost_in_MUT	kow domain-containing transcription factor 1 [Source:NCBI gene (formerly Entrezgene)%3BAcc:830308]	GO:0003729;GO:0006354;GO:0006357;GO:0006368;GO:0032044;GO:0032784	5	1195969	1202936	+
+AT5G04500	Gained_in_MUT	glycosyltransferase family protein 47 [Source:NCBI gene (formerly Entrezgene)%3BAcc:830329]	GO:0009101;GO:0016020;GO:0016757	5	1283378	1286374	+
+AT5G12840	Lost_in_MUT	nuclear factor Y%2C subunit A1 [Source:NCBI gene (formerly Entrezgene)%3BAcc:831124]	GO:0003677;GO:0003700;GO:0006355;GO:0016602	5	4050691	4053669	-
+AT5G18160	Lost_in_MUT	F-box and associated interaction domains-containing protein [Source:NCBI gene (formerly Entrezgene)%3BAcc:831934]	GO:0005515	5	6002770	6003909	+
+AT5G20480	Lost_in_MUT	EF-TU receptor [Source:NCBI gene (formerly Entrezgene)%3BAcc:832170]	GO:0004672;GO:0005515;GO:0005524;GO:0006468	5	6921509	6925901	+
+AT5G38030	Gained_in_MUT	MATE efflux family protein [Source:NCBI gene (formerly Entrezgene)%3BAcc:833782]	GO:0015297;GO:0016020;GO:0042910;GO:0055085;GO:1990961	5	15171143	15175566	-
+AT5G42120	Lost_in_MUT	Concanavalin A-like lectin protein kinase family protein [Source:NCBI gene (formerly Entrezgene)%3BAcc:834217]	GO:0004672;GO:0005524;GO:0006468;GO:0030246	5	16833052	16835169	-
+AT5G43320	Lost_in_MUT	casein kinase I-like 8 [Source:NCBI gene (formerly Entrezgene)%3BAcc:834350]	GO:0004672;GO:0005524;GO:0006468	5	17385760	17389600	-
+AT5G43590	Lost_in_MUT	Acyl transferase/acyl hydrolase/lysophospholipase superfamily protein [Source:NCBI gene (formerly Entrezgene)%3BAcc:834379]	GO:0004620;GO:0006629;GO:0047372	5	17509118	17511745	-
+AT5G47040	Lost_in_MUT	lon protease 2 [Source:NCBI gene (formerly Entrezgene)%3BAcc:834750]	GO:0004176;GO:0004252;GO:0005524;GO:0006508;GO:0006515;GO:0016887;GO:0030163	5	19092858	19098772	-
+AT5G48460	Gained_in_MUT	Actin binding Calponin homology (CH) domain-containing protein [Source:NCBI gene (formerly Entrezgene)%3BAcc:834901]	GO:0005515;GO:0005737;GO:0005884;GO:0032432;GO:0051015;GO:0051017;GO:0051639	5	19636045	19639529	-

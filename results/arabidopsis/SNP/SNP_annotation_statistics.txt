@@ -1,0 +1,18 @@
+===== SNP EFFECT SUMMARY =====
+
+Missense variants: 33335
+Synonymous variants: 30339
+Stop gained: 808
+Stop lost: 121
+Upstream variants: 1374101
+Downstream variants: 1344017
+Intergenic variants: 7021740
+Intron variants: 953084
+5_prime_UTR variants: 12476
+3_prime_UTR variants: 16327
+
+===== IMPACT CATEGORIES =====
+HIGH impact: 1594
+MODERATE impact: 33338
+LOW impact: 36495
+MODIFIER impact: 8235882
