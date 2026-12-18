@@ -1,9 +1,0 @@
-name: blast_env
-channels:
-  - conda-forge
-  - bioconda
-  
-dependencies:
-  - blast
-  - python=3.9
-  - pandas
