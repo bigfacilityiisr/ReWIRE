@@ -1,7 +1,8 @@
 reference: "benchmark/arabidopsis/reference/Arabidopsis_TAIR10.fa"
 data_dir: "benchmark/arabidopsis/work/snp"
 
-se_samples: []
+se_samples:
+  - SRR1946554
 pe_samples:
   - SRR1945948
 
@@ -9,7 +10,8 @@ samples_file: "benchmark/arabidopsis/metadata/samples.csv"
 
 snp:
   output_dir: "benchmark/arabidopsis/results/snp"
-  se_samples: []
+  se_samples: 
+    - SRR1946554
   pe_samples:
     - SRR1945948
   reference: "benchmark/arabidopsis/reference/Arabidopsis_TAIR10.fa"
@@ -39,15 +41,15 @@ mirbase: "data/reference/mirbase.fa"
 integration:
   output_dir: "benchmark/arabidopsis/results/integration"
   transcriptome_fasta: "benchmark/arabidopsis/reference/Arabidopsis_thaliana.TAIR10.cdna.all.fa"
-  wt_target_results: "benchmark/arabidopsis/results/integration/psRNATargetJob_WT.txt"
-  mut_target_results: "benchmark/arabidopsis/results/integration/psRNATargetJob_MUT.txt"
+  wt_target_results: "benchmark/arabidopsis/results/integration/WT_targets.txt"
+  mut_target_results: "benchmark/arabidopsis/results/integration/MUT_targets.txt"
   gene2go_tsv: "benchmark/arabidopsis/reference/gene2go.tsv"
 
   # InterProScan configuration (executable must be available in PATH)
   proteome_fasta: "benchmark/arabidopsis/reference/Arabidopsis_thaliana.TAIR10.pep.all.fa"
   interproscan_tsv: "benchmark/arabidopsis/results/functional_annotation/InterProScan.tsv"
   interproscan_precomputed: "benchmark/arabidopsis/results/functional_annotation/Arabidopsis_InterProScan.tsv"
-  interproscan_executable: "interproscan.sh"
+  interproscan_executable: "/path/to/interproscan/interproscan.sh"
   interproscan_cpus: 8
   run_interproscan: false
 mirna_merge:
