@@ -1,0 +1,35 @@
+configfile: "config/config.yaml"
+PROJECT = config["project_dir"]
+SAMPLES = config["samples"]
+wildcard_constraints:
+    sample="SRR[0-9]+"
+
+rule all:
+    input:
+        f"{PROJECT}/qc/raw_multiqc_report.html",
+        f"{PROJECT}/qc/multiqc_report.html",
+        expand(f"{PROJECT}/mirdp2/{{sample}}_filtered.csv", sample=SAMPLES),
+        f"{PROJECT}/mirdp2/all_samples_merged.csv",
+        f"{PROJECT}/mirdp2/non_redundant_miRNAs.csv",
+        f"{PROJECT}/mature_miRNAs.fa",
+        f"{PROJECT}/reference/miRBase_db.nsq",
+        f"{PROJECT}/mirna_vs_miRBase.txt"
+
+include: "rules/mirna_download.smk"
+include: "rules/fasterq.smk"
+include: "rules/qc.smk"
+include: "rules/trimming.smk"
+# Optional RFam QC:
+# fasta.smk converts trimmed FASTQ files to FASTA.
+# filter_ncRNA.smk classifies reads against the RFam database.
+# RFam classification is optional and does not filter reads
+# from the default miRDP2 prediction workflow.
+include: "rules/fasta.smk"
+include: "rules/filter_ncRNA.smk"
+include: "rules/clean_genome.smk"
+include: "rules/mirdp2.smk"
+include: "rules/filter_mirdeep_P2.smk"
+include: "rules/merge_mirna.smk"
+include: "rules/mirna_to_fasta.smk"
+include: "rules/mirbase_db.smk"
+include: "rules/blast_mirna.smk"
