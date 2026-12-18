@@ -56,7 +56,7 @@ samples:
 adapter: "AGATCGGAAGAGC"
 min_read_length: 18
 
-raw_genome_fasta: *reference
+raw_genome_fasta: "data/reference/genome.fna"
 target_chr_id: "NC_055986.1"
 genome_fasta: "data/reference/GCF_full_clean.fa"
 
@@ -88,7 +88,7 @@ mirdp2:
   N: 300
   threads: 4
 
-# ---------------- Module III/IV: integration -----------------
+# ---------------- Module III: integration -----------------
 integration:
   output_dir: "results/integration"
   transcriptome_fasta: "data/reference/transcriptome.fasta"
@@ -100,12 +100,21 @@ integration:
 
   # Functional annotation inputs
   gene2go_tsv: "data/reference/gene2go.tsv"
-  proteome_fasta: *proteome
+  proteome_fasta: "data/reference/proteome.faa"
   interproscan_tsv: "results/functional_annotation/InterProScan.tsv"
   interproscan_precomputed: "data/reference/InterProScan.tsv"
-  interproscan_executable: "interproscan.sh"
+  interproscan_executable: "/home/user/software/interproscan/interproscan-5.76-107.0/interproscan.sh"
   interproscan_cpus: 8
   run_interproscan: false
+  candidate_locus:
+    precursor_id: "NC_056004.1_21206"
+    strand: "-"
+    changes:                        # relative_position_in_precursor: alt_base
+      38: "T"
+      31: "A"
+      27: "T"
+      22: "T"
+    mature_sequence: "GGCCGGCCATCGTCGTGA"
 
 # ---------------- Optional miRNA settings -------------------
 mirna:
