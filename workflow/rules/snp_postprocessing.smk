@@ -11,11 +11,11 @@
 # does this correctly via GATK.
 
 SNP_OUT = config["snp"]["output_dir"]
-
+INTERPROSCAN = config["integration"]["interproscan_executable"]
 
 rule snp_variant_filtration:
     input:
-        rules.final_genotype.output.vcf
+        rules.genotype_r3.output.vcf
     output:
         f"{SNP_OUT}/merged_filtered.vcf.gz"
     params:
