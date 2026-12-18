@@ -1,53 +1,25 @@
-# Module III — SNP-precursor integration and the WT vs MUT rewiring case
+# Module III — Automated SNP–miRNA precursor integration
 INT_OUT = config["integration"]["output_dir"]
-
-rule mirna_precursor_bed:
-    input:
-        rules.mirna_merge_predictions.output.merged   # all_samples_merged.csv, from Module II
-    output:
-        fasta=f"{INT_OUT}/precursor_miRNAs.fa",
-        bed=f"{INT_OUT}/precursor_miRNA.bed",
-    shell:
-        r"""
-        awk -F',' 'NR>1 {{print ">"$1"\n"$16}}' {input} > {output.fasta}
-        awk -F',' '
-        NR>1 {{
-          split($17,a,":"); chr=a[1]
-          split(a[2],b,"\\.\\."); start=b[1]-1; end=b[2]
-          print chr"\t"start"\t"end"\t"$1
-        }}' {input} > {output.bed}
-        """
-
-
-rule integration_intersect_snps_precursors:
-    input:
-        snp_vcf=rules.snp_extract_pass.output.vcf,     # from snp_postprocessing.smk
-        precursor_bed=rules.mirna_precursor_bed.output.bed,
-    output:
-        f"{INT_OUT}/miRNA_precursor_SNPs.txt"
-    conda:
-        "../envs/integration/bedtools.yaml"
-    shell:
-        "bedtools intersect -a {input.snp_vcf} -b {input.precursor_bed} -wa -wb > {output}"
-
+INTERPROSCAN = config["integration"]["interproscan_executable"]
 
 rule integration_build_mutant_precursor:
-    # NOTE: which precursor/relative SNP positions/base changes to use is
-    # candidate-locus-specific — this is a manual judgement call you make
-    # after inspecting {input.intersect} (miRNA_precursor_SNPs.txt) to pick
-    # the candidate SNP-in-precursor case. Set it via
-    # config["integration"]["candidate_locus"] rather than editing the
-    # script directly.
     input:
-        intersect=rules.integration_intersect_snps_precursors.output,
-        precursor_fasta=rules.mirna_precursor_bed.output.fasta,
+        merged_csv=rules.mirna_merge_predictions.output.merged,
+        vcf=rules.snp_extract_pass.output.vcf,
+        reference=config["reference"],
     output:
         wt=f"{INT_OUT}/WT_precursor.fa",
         mut=f"{INT_OUT}/MUT_precursor.fa",
+        wt_mature=f"{INT_OUT}/WT_mature.fa",
+        mut_mature=f"{INT_OUT}/MUT_mature.fa",
+        seed=f"{INT_OUT}/seed_region_analysis.txt",
+        summary=f"{INT_OUT}/candidate_summary.tsv",
+        qc=f"{INT_OUT}/precursor_mapping_qc.tsv",
+        overlaps=f"{INT_OUT}/miRNA_precursor_SNPs.txt",
     conda:
         "../envs/integration/python.yaml"
     script:
-        "../scripts/integration/build_mutant_precursor.py"
+        "../scripts/integration/automated_candidate_analysis.py"
 
 
 rule integration_rnafold:
@@ -66,28 +38,22 @@ rule integration_rnafold:
         """
 
 
-rule integration_seed_region_check:
+rule integration_structural_analysis:
     input:
-        wt=rules.integration_build_mutant_precursor.output.wt
+        wt_fold=rules.integration_rnafold.output.wt_fold,
+        mut_fold=rules.integration_rnafold.output.mut_fold,
+        summary=rules.integration_build_mutant_precursor.output.summary,
     output:
-        f"{INT_OUT}/seed_region_analysis.txt"
+        candidates=f"{INT_OUT}/Structural_Comparison_All_Candidates.tsv",
+        unique_snps=f"{INT_OUT}/Structural_Comparison_Unique_SNPs.tsv",
     conda:
         "../envs/integration/python.yaml"
-    script:
-        "../scripts/integration/seed_region_check.py"
-
-
-rule integration_build_mature_fastas:
-    input:
-        wt=rules.integration_build_mutant_precursor.output.wt,
-        mut=rules.integration_build_mutant_precursor.output.mut,
-    output:
-        wt_mature=f"{INT_OUT}/WT_mature.fa",
-        mut_mature=f"{INT_OUT}/MUT_mature.fa",
-    conda:
-        "../envs/integration/python.yaml"
-    script:
-        "../scripts/integration/extract_mature_from_precursor.py"
+    shell:
+        """
+        python workflow/scripts/integration/generalized_structure_analysis.py \
+            --input-dir {INT_OUT} \
+            --output-dir {INT_OUT}
+        """
 
 
 # --- [MANUAL CHECKPOINT] ---------------------------------------------------
@@ -98,52 +64,82 @@ rule integration_build_mature_fastas:
 # before running the rules below. This cannot be automated (external web tool).
 # -----------------------------------------------------------------------------
 
-
-rule integration_compare_target_repertoire:
-    input:
-        wt=f"{INT_OUT}/WT_targets.txt",     # produced manually via psRNATarget
-        mut=f"{INT_OUT}/MUT_targets.txt",   # produced manually via psRNATarget
-    output:
-        common=f"{INT_OUT}/common_genes.txt",
-        lost=f"{INT_OUT}/lost_genes.txt",
-        gained=f"{INT_OUT}/gained_genes.txt",
-    shell:
-        """
-        grep -oE 'LOC[0-9]+' {input.wt}  | sort -u > {INT_OUT}/WT_genes.txt
-        grep -oE 'LOC[0-9]+' {input.mut} | sort -u > {INT_OUT}/MUT_genes.txt
-        comm -12 {INT_OUT}/WT_genes.txt {INT_OUT}/MUT_genes.txt > {output.common}
-        comm -23 {INT_OUT}/WT_genes.txt {INT_OUT}/MUT_genes.txt > {output.lost}
-        comm -13 {INT_OUT}/WT_genes.txt {INT_OUT}/MUT_genes.txt > {output.gained}
-        """
-
-
 rule integration_gene_protein_map:
-    # Builds the LOC-gene-id -> protein-id map that integration_target_proteins
-    # needs (nothing else in the pipeline produced this file before).
-    # NOTE: the Dbxref extraction pattern below assumes NCBI RefSeq-style GFF3
-    # attributes (GeneID:###, Genbank:XX_###.#). If your GFF uses a different
-    # attribute layout, adjust the two grep -oE patterns to match it.
     input:
         gff=config["snp"]["annotation_gff"]
     output:
-        config["snp"]["gene_protein_map"]
+        transcript_map=f"{INT_OUT}/gene_transcript_map.txt",
+        protein_map=config["snp"]["gene_protein_map"]
+    params:
+        script="workflow/scripts/integration/build_gene_transcript_protein_map.py"
+    conda:
+        "../envs/integration/python.yaml"
     shell:
-        r"""
-        awk -F'\t' '$3=="mRNA"' {input.gff} | while read -r line; do
-          gene=$(echo "$line" | grep -oE 'GeneID:[0-9]+' | head -1 | cut -d: -f2)
-          protein=$(echo "$line" | grep -oE 'Genbank:[A-Z]{{2}}_[0-9]+\.[0-9]+' | tail -1 | cut -d: -f2)
-          if [ -n "$gene" ] && [ -n "$protein" ]; then
-            echo -e "LOC${{gene}}\t${{protein}}"
-          fi
-        done | sort -u > {output}
+        """
+        python {params.script} \
+            --gff {input.gff} \
+            --transcript-out {output.transcript_map} \
+            --protein-out {output.protein_map}
         """
 
 
-rule integration_target_proteins:
+rule integration_compare_target_repertoire:
     input:
+        wt=config["integration"]["wt_target_results"],
+        mut=config["integration"]["mut_target_results"],
+        mapping=rules.integration_gene_protein_map.output.transcript_map
+    output:
         wt_genes=f"{INT_OUT}/WT_genes.txt",
         mut_genes=f"{INT_OUT}/MUT_genes.txt",
-        gene_protein_map=rules.integration_gene_protein_map.output,
+        common=f"{INT_OUT}/common_genes.txt",
+        lost=f"{INT_OUT}/lost_genes.txt",
+        gained=f"{INT_OUT}/gained_genes.txt"
+    params:
+        script="workflow/scripts/integration/compare_target_repertoire.py"
+    conda:
+        "../envs/integration/python.yaml"
+    shell:
+        """
+        python {params.script} \
+            --wt {input.wt} \
+            --mut {input.mut} \
+            --mapping {input.mapping} \
+            --outdir {INT_OUT}
+        """
+
+rule integration_target_protein_ids:
+    input:
+        wt=config["integration"]["wt_target_results"],
+        mut=config["integration"]["mut_target_results"],
+        mapping=rules.integration_gene_protein_map.output.protein_map
+    output:
+        wt_ids=f"{INT_OUT}/WT_protein_ids.txt",
+        mut_ids=f"{INT_OUT}/MUT_protein_ids.txt"
+    shell:
+        r"""
+        for group in WT MUT; do
+            if [ "$group" = "WT" ]; then
+                target_file={input.wt}
+                id_file={output.wt_ids}
+            else
+                target_file={input.mut}
+                id_file={output.mut_ids}
+            fi
+            awk -F'\t' 'NR>1 && $2 != "Target_Acc." && $2 != "" {{print $2}}' \
+                "$target_file" |
+                sort -u |
+                awk -F'\t' '
+                    NR==FNR {{map[$2]=$3; next}}
+                    $1 in map {{print map[$1]}}
+                ' {input.mapping} - |
+                sort -u > "$id_file"
+        done
+        """
+
+rule integration_target_proteins:
+    input:
+        wt_ids=rules.integration_target_protein_ids.output.wt_ids,
+        mut_ids=rules.integration_target_protein_ids.output.mut_ids,
         proteome=config["snp"]["proteome_fasta"],
     output:
         wt_faa=f"{INT_OUT}/WT_proteins.faa",
@@ -152,35 +148,35 @@ rule integration_target_proteins:
         "../envs/integration/seqtk.yaml"
     shell:
         """
-        grep -Ff {input.wt_genes}  {input.gene_protein_map} | cut -f2 | sort -u > {INT_OUT}/WT_proteins.ids
-        grep -Ff {input.mut_genes} {input.gene_protein_map} | cut -f2 | sort -u > {INT_OUT}/MUT_proteins.ids
-        seqtk subseq {input.proteome} {INT_OUT}/WT_proteins.ids  > {output.wt_faa}
-        seqtk subseq {input.proteome} {INT_OUT}/MUT_proteins.ids > {output.mut_faa}
+        seqtk subseq {input.proteome} {input.wt_ids} > {output.wt_faa}
+        seqtk subseq {input.proteome} {input.mut_ids} > {output.mut_faa}
         """
-
-
+        
 rule integration_target_interproscan:
     input:
         wt=rules.integration_target_proteins.output.wt_faa,
         mut=rules.integration_target_proteins.output.mut_faa,
     output:
-        wt_tsv=f"{INT_OUT}/WT_interpro.tsv",
-        mut_tsv=f"{INT_OUT}/MUT_interpro.tsv",
+        wt_tsv=f"{INT_OUT}/WT_interproscan_full.tsv",
+        mut_tsv=f"{INT_OUT}/MUT_interproscan_full.tsv",
     conda:
         "../envs/integration/interproscan.yaml"
     shell:
         """
-        interproscan.sh -i {input.wt}  -f tsv -goterms -pa -o {output.wt_tsv}
-        interproscan.sh -i {input.mut} -f tsv -goterms -pa -o {output.mut_tsv}
+        {INTERPROSCAN:q} -i {input.wt} -f TSV -goterms -pa -o {output.wt_tsv}
+        {INTERPROSCAN:q} -i {input.mut} -f TSV -goterms -pa -o {output.mut_tsv}
         """
-
-
+        
 rule integration_go_kegg_comparison:
     input:
         wt=rules.integration_target_interproscan.output.wt_tsv,
         mut=rules.integration_target_interproscan.output.mut_tsv,
     output:
         f"{INT_OUT}/go_kegg_comparison.tsv"
+    conda:
+        "../envs/integration/r_clusterprofiler.yaml"
+    script:
+        "../scripts/integration/go_kegg_comparison.R"
     conda:
         "../envs/integration/r_clusterprofiler.yaml"
     script:
