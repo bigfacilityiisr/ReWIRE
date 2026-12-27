@@ -177,7 +177,3 @@ rule integration_go_kegg_comparison:
         "../envs/integration/r_clusterprofiler.yaml"
     script:
         "../scripts/integration/go_kegg_comparison.R"
-    conda:
-        "../envs/integration/r_clusterprofiler.yaml"
-    script:
-        "../scripts/integration/go_kegg_comparison.R"
