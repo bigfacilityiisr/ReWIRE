@@ -498,39 +498,47 @@ The repository contains the following configuration files:
 
 | File | Purpose |
 |---|---|
+| `config/config.yaml` | Default configuration for Ginger (Zingiber officinale), the primary study species |
 | `config/config_ginger.yaml` | Validated primary study configuration for *Zingiber officinale* |
 | `config/config_arabidopsis.yaml` | Benchmark configuration for *Arabidopsis thaliana* |
-| `config/config.yaml` | Active configuration read by the root `Snakefile` |
+| `config/config_template.yaml` | Template for adapting ReWIRE to other species |
 
 ### Select Ginger
 
 ```bash
-cp config/config_ginger.yaml config/config.yaml
+snakemake --cores 8
 ```
 
 ### Select Arabidopsis
 
 ```bash
-cp config/config_arabidopsis.yaml config/config.yaml
+snakemake --configfile config/config_arabidopsis.yaml --cores 8
 ```
-
 ### Configure another diploid species
 
-1. Copy the closest supplied species configuration to `config/config.yaml`.
-2. Edit `config/config.yaml`.
-3. Replace placeholder species names, paths, identifiers and software locations.
-4. Supply the correct single-end and paired-end WGS sample lists.
-5. Supply the small-RNA sequencing accessions.
-6. Provide the reference genome, annotation GFF/GFF3, proteome and transcriptome.
+To apply ReWIRE to another diploid species, use the supplied template configuration as a starting point.
+
+1. Copy the template configuration:
+   ```bash
+   cp config/config_template.yaml config/config.yaml
+   ```
+2. Open `config/config.yaml` and edit the parameters according to your study.
+3. Replace the placeholder species names, file paths, sample identifiers and software locations.
+4. Provide the appropriate single-end and paired-end WGS sample lists.
+5. Specify the small-RNA sequencing accessions.
+6. Provide the required reference genome, genome annotation (GFF/GFF3), proteome and transcriptome files.
 7. Configure the miRNA reference resources and miRDP2 executable.
-8. Set WT and MUT psRNATarget result paths.
-9. Configure gene-to-GO and InterProScan resources.
-10. Check that all paths and sequence identifiers are compatible.
-11. Perform a dry run before execution.
+8. Specify the WT and MUT psRNATarget result file paths.
+9. Configure the gene-to-GO mapping file and InterProScan resources.
+10. Verify that all file paths, sample identifiers and sequence identifiers are consistent.
+11. Perform a workflow dry run to check the configuration before starting the analysis:
+    ```bash
+    snakemake --configfile config/config.yaml --cores 8 --dry-run
+    ```
 
-**Do not use the template unchanged.** It contains placeholders. A new species is not automatically validated simply because a configuration can be created.
+**Important:** Do not use the template configuration unchanged, as it contains placeholder values. Adaptation to another species requires appropriate input data and parameter settings, followed by independent testing and validation. Successful configuration or execution does not, by itself, establish biological validation.
 
-The original example configurations can remain named `config_ginger.yaml` and `config_arabidopsis.yaml`; copy the selected one to `config.yaml` for each run.
+The original Ginger and Arabidopsis configurations (`config_ginger.yaml` and `config_arabidopsis.yaml`) can be retained as reference examples. The selected configuration should be copied to `config.yaml` when preparing a new analysis.
 
 ## Input data and reference resources
 
