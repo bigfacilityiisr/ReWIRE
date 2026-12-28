@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use ReWIRE in your research, please cite this software."
+title: "ReWIRE: An Integrated Workflow for SNP Calling, miRNA Discovery and Target Rewiring Analysis"
+abstract: >
+  ReWIRE is an integrated, Snakemake-based bioinformatics workflow
+  combining SNP calling, miRNA discovery and downstream integration
+  for the identification and prioritization of candidate miRNA-mediated
+  regulatory changes. The workflow includes modules for variant
+  analysis, miRNA discovery and target rewiring analysis, with
+  applications demonstrated using ginger and an Arabidopsis benchmark.
+authors:
+  - family-names: "Charles"
+    given-names: "Sona"
+  - family-names: "S"
+    given-names: "Parvathi"
+  - family-names: "Arif"
+    given-names: "Shahana"
+  - family-names: "Prasath"
+    given-names: "D"
+version: "1.0.0"
+date-released: "2026-12-28"
+license: "GPL-3.0-only"
+repository-code: "https://github.com/bigfacilityiisr/ReWIRE"
+url: "https://github.com/bigfacilityiisr/ReWIRE"
