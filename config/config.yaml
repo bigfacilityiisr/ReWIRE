@@ -1,0 +1,124 @@
+# ============================================================================
+# ReWIRE — Ginger configuration
+# Update paths and inputs to match the files available for your analysis.
+# ============================================================================
+
+# ---------------- Project information -----------------------
+species: "Zingiber_officinale"
+
+# ---------------- Module I: SNP calling ----------------------
+reference: &reference "data/reference/genome.fna"
+data_dir: "data"
+
+se_samples: &se_samples
+  - SRR36323020
+  - SRR12116557
+
+pe_samples: &pe_samples
+  - SRR36323019
+  - SRR12329118
+  - SRR10739656
+  - ERR4180116
+
+samples_file: "metadata/samples.csv"
+
+# ---------------- SNP post-processing -----------------------
+snp:
+  output_dir: "results/snp"
+  se_samples: *se_samples
+  pe_samples: *pe_samples
+  reference: *reference
+  annotation_gff: "data/reference/genome.gff"
+  proteome_fasta: &proteome "data/reference/proteome.faa"
+  gene_protein_map: "results/integration/gene_protein_map.txt"
+
+snpeff:
+  genome_name: "ginger"
+  config_path: "${HOME}/snpeff/snpEff.config"
+
+# ---------------- Module II: miRNA discovery ----------------
+project_dir: "results/mirna"
+
+samples:
+  - SRR12080165
+  - SRR12080166
+  - SRR12080167
+  - SRR12080168
+  - SRR12080169
+  - SRR12080170
+  - SRR12080171
+  - SRR12080172
+  - SRR12080173
+  - SRR12080174
+  - SRR12080175
+  - SRR12080176
+
+adapter: "AGATCGGAAGAGC"
+min_read_length: 18
+
+raw_genome_fasta: "data/reference/genome.fna"
+target_chr_id: "NC_055986.1"
+genome_fasta: "data/reference/GCF_full_clean.fa"
+
+rfam_fasta: "data/reference/rfam.fa"
+mirbase: "data/reference/mirbase.fa"
+
+mirna_merge:
+  output_dir: "results/mirna/mirdp2"
+  merged_csv: "results/mirna/mirdp2/all_samples_merged.csv"
+  non_redundant_csv: "results/mirna/mirdp2/non_redundant_miRNAs.csv"
+  summary_csv: "results/mirna/mirdp2/miRNA_summary_per_sample.csv"
+
+trimming:
+  adapter: "AGATCGGAAGAGC"
+  min_read_length: 18
+  max_read_length: 35
+  quality_cutoff: 20
+  threads: 8
+
+mirna_reference:
+  genome_fasta: "data/reference/GCF_full_clean.fa"
+  bowtie_index: "results/mirna/genome_index/genome"
+
+mirdp2:
+  executable: "miRDP2-v1.1.4_pipeline.bash"
+  R: 10
+  M: 0
+  L: 15
+  N: 300
+  threads: 4
+
+# ---------------- Module III: integration -----------------
+integration:
+  output_dir: "results/integration"
+  transcriptome_fasta: "data/reference/transcriptome.fasta"
+
+  # Manual psRNATarget results: provide these files before running
+  # the downstream target-rewiring and functional-analysis rules.
+  wt_target_results: "results/integration/WT_targets.txt"
+  mut_target_results: "results/integration/MUT_targets.txt"
+
+  # Functional annotation inputs
+  gene2go_tsv: "data/reference/gene2go.tsv"
+  proteome_fasta: "data/reference/proteome.faa"
+  interproscan_tsv: "results/functional_annotation/InterProScan.tsv"
+  interproscan_precomputed: "data/reference/InterProScan.tsv"
+  # Set this to the InterProScan executable available on your system.
+  # If interproscan.sh is in PATH, the command name is sufficient.
+  # Otherwise, replace it with the full path to your local installation.
+  interproscan_executable: "interproscan.sh"
+  interproscan_cpus: 8
+  run_interproscan: false
+  candidate_locus:
+    precursor_id: "NC_056004.1_21206"
+    strand: "-"
+    changes:                        # relative_position_in_precursor: alt_base
+      38: "T"
+      31: "A"
+      27: "T"
+      22: "T"
+    mature_sequence: "GGCCGGCCATCGTCGTGA"
+
+# ---------------- Optional miRNA settings -------------------
+mirna:
+  min_read_length: 18
