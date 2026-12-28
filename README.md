@@ -420,7 +420,7 @@ ReWIRE uses several bioinformatics tools for sequence quality control, read prep
 | Variant analysis | GATK | 4.4.0.0 |
 | Variant processing | BCFtools | 1.17 |
 | Genomic interval analysis | BEDTools | 2.31 |
-| Sequence analysis | BLAST+ | Not pinned |
+| Sequence analysis | BLAST+ | 2.12.0
 | Sequence manipulation | Seqtk | 1.4 |
 | Variant annotation | SnpEff | 5.2 |
 | miRNA secondary structure analysis | ViennaRNA | 2.7.2 (miRDP2 environment); 2.6 (integration environment) |
